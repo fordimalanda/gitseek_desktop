@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:window_manager/window_manager.dart';
+import 'injection_container.dart' as di;
+import 'features/settings/presentation/bloc/settings_bloc.dart';
+import 'features/settings/presentation/bloc/settings_event.dart';
+import 'features/settings/presentation/pages/settings_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+  await di.init(); // Initialisation de GetIt
+
   await windowManager.ensureInitialized();
   WindowOptions windowOptions = const WindowOptions(
     size: Size(1200, 800),
     minimumSize: Size(800, 600),
     center: true,
-    backgroundColor: Colors.transparent,
-    skipTaskbar: false,
     title: 'GitSeek',
     titleBarStyle: TitleBarStyle.hidden,
   );
@@ -30,7 +33,6 @@ class GitSeekApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Thème sombre et moderne (inspiré de GitHub/Vercel)
     final darkTheme = ShadThemeData(
       brightness: Brightness.dark,
       colorScheme: const ShadSlateColorScheme.dark(
@@ -43,20 +45,13 @@ class GitSeekApp extends StatelessWidget {
       radius: BorderRadius.circular(12),
     );
 
-    return ShadApp(
-      title: 'GitSeek',
-      themeMode: ThemeMode.dark,
-      darkTheme: darkTheme,
-      home: const Scaffold(
-        backgroundColor: Color(0xFF0F1115),
-        body: Center(
-          child: ShadCard(
-            child: Text(
-              'Bienvenue dans GitSeek Desktop\n(Initialisation...)',
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
+    return BlocProvider(
+      create: (context) => di.sl<SettingsBloc>()..add(LoadSettingsEvent()),
+      child: ShadApp(
+        title: 'GitSeek',
+        themeMode: ThemeMode.dark,
+        darkTheme: darkTheme,
+        home: const SettingsPage(),
       ),
     );
   }
