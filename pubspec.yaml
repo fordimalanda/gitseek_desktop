@@ -13,26 +13,29 @@ dependencies:
   # --- Architecture & State Management ---
   flutter_bloc: ^8.1.4
   equatable: ^2.0.5
-  dartz: ^0.10.1           # Pour la gestion des erreurs (Either<Failure, Success>)
-  get_it: ^7.6.7           # Injection de dépendances
+  dartz: ^0.10.1           
+  get_it: ^7.6.7           
 
-  # --- UI & Design (La beauté) ---
-  shadcn_ui: ^0.9.0        # Composants modernes (remplace Material)
-  google_fonts: ^6.2.1     # Typographie
-  flutter_animate: ^4.5.0  # Animations fluides
-  glassmorphism: ^3.0.0    # Effets de flou (verre)
-  shimmer: ^3.0.0          # Effets de chargement
-  fl_chart: ^0.66.0        # Graphiques (stats de commits)
-  window_manager: ^0.3.8   # Pour contrôler la fenêtre Desktop
+  # --- UI & Design ---
+  shadcn_ui: ^0.61.0       # Mis à jour pour corriger le bug IconData
+  google_fonts: ^6.2.1     
+  flutter_animate: ^4.5.0  
+  glassmorphism: ^3.0.0    
+  shimmer: ^3.0.0          
+  fl_chart: ^0.66.0        
+  window_manager: ^0.3.8   
+  
+  # --- Icons (Indentation corrigée) ---
+  lucide_icons_flutter: ^4.0.3
 
   # --- Animations complexes ---
   lottie: ^3.1.0
   rive: ^0.12.4
 
   # --- Services (Backend / Logique) ---
-  process_run: ^1.1.0      # Pour exécuter Git
-  http: ^1.2.1             # Pour GitHub API & DeepSeek
-  flutter_secure_storage: ^9.0.0 # Stockage sécurisé des clés API
+  process_run: ^1.1.0      
+  http: ^1.2.1             
+  flutter_secure_storage: ^9.0.0 
 
 dev_dependencies:
   flutter_test:
@@ -41,6 +44,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # assets:
-  #   - assets/lottie/
-  #   - assets/rive/
