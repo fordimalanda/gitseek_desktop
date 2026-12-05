@@ -10,8 +10,11 @@ import 'features/settings/presentation/pages/settings_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await di.init(); // Initialisation de GetIt
+  
+  // Initialisation de GetIt (Injection de dépendances)
+  await di.init(); 
 
+  // Initialisation de la fenêtre Desktop
   await windowManager.ensureInitialized();
   WindowOptions windowOptions = const WindowOptions(
     size: Size(1200, 800),
@@ -33,6 +36,7 @@ class GitSeekApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Configuration du thème Shadcn ultra-moderne
     final darkTheme = ShadThemeData(
       brightness: Brightness.dark,
       colorScheme: const ShadSlateColorScheme.dark(
@@ -49,8 +53,7 @@ class GitSeekApp extends StatelessWidget {
       create: (context) => di.sl<SettingsBloc>()..add(LoadSettingsEvent()),
       child: ShadApp(
         title: 'GitSeek',
-        themeMode: ThemeMode.dark,
-        darkTheme: darkTheme,
+        theme: darkTheme, // On passe le thème directement ici
         home: const SettingsPage(),
       ),
     );
